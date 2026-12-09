@@ -34,6 +34,12 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open `http://127.0.0.1:4173/demo/` while the server is running. 브라우저에서 직접 문장을 바꾸며 결과를 볼 수 있습니다.
 
+## Print-oriented coordinate graphs
+
+The [graph demo](demo/print-graphs/index.html), served at `/demo/print-graphs/` by the local server above, uses three original fixtures: a line, a parabola and a circle. It shows equal axis scaling, sparse ticks, grayscale guides and an optional narrow worksheet column. The SVG renderer is independent of the line-breaking API and does not parse arbitrary formulas or automatically avoid label collisions.
+
+같은 로컬 서버에서 **흑백 시험지 그래프** 예제를 열면 직선·포물선·원을 좁은 칸과 넓은 칸으로 비교할 수 있습니다. 실물 인쇄물은 검증하지 않았습니다.
+
 ## Verify locally
 
 ```sh

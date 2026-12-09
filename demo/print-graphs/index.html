@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흑백 시험지 그래프 예제</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#151515;background:#fbfaf7}
+main{max-width:50rem;margin:auto;padding:1.2rem}
+h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.16;margin-bottom:.45rem}
+p{line-height:1.55}
+button{font:inherit;padding:.45rem .8rem;border:1px solid #333;border-radius:.3rem;background:white}
+figure{border:1px solid #aaa;background:#fff;padding:.75rem;margin:1.1rem 0;break-inside:avoid}
+figcaption{font-weight:650}
+svg{display:block;width:100%;height:auto;max-width:27rem;margin:auto}
+.narrow figure{max-width:16rem}
+@page{size:A4;margin:15mm}
+@media print{ :root,figure{background:white;color:black} nav,button,.screen-only{display:none} main{padding:0} figure{border:1px solid #333} }
+</style>
+<main>
+<nav><a href="../">수식 줄바꿈 도구로 돌아가기</a></nav>
+<h1>흑백 시험지 그래프</h1>
+<p>같은 비율의 두 축, 필요한 눈금만 넣은 좌표평면, 점과 축을 잇는 점선을 세 예제로 확인합니다.</p>
+<button type="button" id="width" aria-pressed="false">좁은 칸에서 보기</button>
+<p class="screen-only">브라우저 인쇄 미리보기에서 흑백 배치를 확인할 수 있습니다. 라벨의 모든 겹침을 자동으로 조정하는 도구는 아닙니다.</p>
+<section id="plots" aria-label="직선, 포물선, 원"></section>
+<noscript>그래프 예제를 보려면 JavaScript가 필요합니다.</noscript>
+</main>
+<script type="module">
+import { examples, plotSvg } from "./plot.mjs";
+const plots=document.querySelector("#plots");
+for(const example of examples){
+  const figure=document.createElement("figure"), caption=document.createElement("figcaption");
+  caption.textContent=example.title;
+  figure.append(caption);
+  figure.insertAdjacentHTML("beforeend", plotSvg(example));
+  plots.append(figure);
+}
+const toggle=document.querySelector("#width");
+toggle.addEventListener("click",()=>{
+  const narrow=plots.classList.toggle("narrow");
+  toggle.setAttribute("aria-pressed",String(narrow));
+  toggle.textContent=narrow?"넓은 칸에서 보기":"좁은 칸에서 보기";
+});
+</script>
+</html>
