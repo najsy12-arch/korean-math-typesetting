@@ -1,2 +1,36 @@
-# korean-math-typesetting
-Line-break hints for Korean prose mixed with LaTeX math.
+# Korean Math Typesetting Kit
+
+A small TypeScript library that finds **line-break candidates** in Korean prose mixed with LaTeX. It does not render formulas or calculate line widths. The renderer decides which candidates actually fit.
+
+```js
+import { groupMath, splitAtCommas } from "korean-math-typesetting";
+
+const segments = groupMath("함수 $f(x)=x^2$의 그래프를 그리시오.");
+const formula = segments.find((segment) => segment.kind === "word");
+// formula.pieces: ["f(x)", "{}=x^2"]
+// formula.suffix: "의"
+
+splitAtCommas("(a,b),c"); // ["(a,b),", "c"]
+```
+
+## Behavior
+
+- Recognizes inline `$…$` and `\(…\)` and display `$$…$$` and `\[…\]`.
+- Keeps short, directly attached text (e.g. a Korean particle) with an inline formula. This is a whitespace-based heuristic, not a Korean morphological analyzer.
+- Prefers a break immediately **before** a top-level equals sign. The `{}` keeps the relation spacing when the fragment is passed to a LaTeX renderer.
+- Offers breaks **after** top-level commas as a fallback. Delimiter nesting and matrix environments are preserved for the supported cases.
+
+This is not a full TeX parser and does not cover all macros, delimiter escapes or malformed TeX. KaTeX/MathJax and CSS are left to the consumer.
+
+## Verify locally
+
+```sh
+npm install
+npm test
+```
+
+## 한국어
+
+한국어 지문에 LaTeX 수식이 섞였을 때 식과 조사가 줄 끝에서 따로 떨어지지 않도록 묶고, 긴 식을 어느 위치에서 나눌지 후보를 제공해요. 실제 수식 표시나 줄 너비 측정은 사용하는 렌더러에서 담당합니다.
+
+Published source preview. No open-source license has been selected yet.
