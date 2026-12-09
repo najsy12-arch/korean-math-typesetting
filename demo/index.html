@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국어 수식 줄바꿈 실험실</title>
+<style>
+:root { color-scheme: light; font-family: system-ui,sans-serif; background:#f3f6f5; color:#19352e }
+body { max-width:56rem; margin:0 auto; padding:1rem; }
+h1 { font-size:clamp(1.8rem,5vw,2.8rem); margin-bottom:.3em; }
+article { margin:1rem 0; padding:1rem; background:white; border:1px solid #cedbd6; border-radius:.7rem; }
+button { background:#e5f3ee; border:1px solid #497868; border-radius:.25rem; padding:.45rem .65rem; margin:.1rem; color:inherit; font:inherit; cursor:pointer; }
+label { display:block; font-weight:700; margin:.75rem 0 .35rem }
+textarea { box-sizing:border-box; width:100%; min-height:7rem; padding:.65rem; font:inherit }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+li { margin-block:.7em }
+mark { background:#fff0b1; padding:0 .2em; color:#17251f; }
+.legend { color:#48645d }
+:focus-visible { outline:3px solid #276c57; outline-offset:2px; }
+</style>
+<main>
+<h1>한국어 수식 줄바꿈 실험실</h1>
+<p>식과 조사가 어떻게 묶이고, 긴 식은 어디에서 끊을 수 있는지 비교해 보세요.</p>
+<article>
+<div aria-label="예제">
+<button type="button" data-example="particle">식과 조사</button>
+<button type="button" data-example="outer">등호와 괄호</button>
+<button type="button" data-example="display">별도 수식</button>
+</div>
+<label for="input">한국어와 LaTeX 입력</label>
+<textarea id="input" maxlength="3000" spellcheck="false"></textarea>
+<p class="legend">이 데모는 브라우저에서만 실행됩니다. 수식을 렌더링하거나 실제 인쇄 폭을 계산하지 않습니다.</p>
+</article>
+<article>
+<h2>원문</h2><pre id="original"></pre>
+</article>
+<article>
+<h2>묶음과 줄바꿈 후보</h2><ul id="segments"></ul>
+<p id="count" role="status"></p>
+</article>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>

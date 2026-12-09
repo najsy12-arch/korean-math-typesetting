@@ -22,6 +22,18 @@ splitAtCommas("(a,b),c"); // ["(a,b),", "c"]
 
 This is not a full TeX parser and does not cover all macros, delimiter escapes or malformed TeX. KaTeX/MathJax and CSS are left to the consumer.
 
+## Try your own text
+
+The local [browser demo](demo/index.html) has three original examples and shows the source text, attached Korean particles, and candidate breaks side by side. It does not send your text anywhere or display a rendered equation.
+
+```sh
+npm install
+npm run build
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:4173/demo/` while the server is running. 브라우저에서 직접 문장을 바꾸며 결과를 볼 수 있습니다.
+
 ## Verify locally
 
 ```sh
