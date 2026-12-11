@@ -36,7 +36,7 @@ Open `http://127.0.0.1:4173/demo/` while the server is running. 브라우저에�
 
 ## Print-oriented coordinate graphs
 
-The [graph demo](demo/print-graphs/index.html), served at `/demo/print-graphs/` by the local server above, uses three original fixtures: a line, a parabola and a circle. It shows equal axis scaling, sparse ticks, grayscale guides and an optional narrow worksheet column. The SVG renderer is independent of the line-breaking API and does not parse arbitrary formulas or automatically avoid label collisions.
+The [graph demo](demo/print-graphs/index.html), served at `/demo/print-graphs/` by the local server above, uses three original fixtures: a line, a parabola and a circle. It shows equal axis scaling, sparse ticks, grayscale guides and an optional narrow worksheet column. The SVG renderer is independent of the line-breaking API and does not parse arbitrary formulas. The single point label tries eight positions against the visible curve, axes, guides and existing text. If none is clear, the SVG marks the label `data-placement="review"` and the demo asks for a preview check. This is estimated placement, not a guarantee across printer fonts.
 
 같은 로컬 서버에서 **흑백 시험지 그래프** 예제를 열면 직선·포물선·원을 좁은 칸과 넓은 칸으로 비교할 수 있습니다. 실물 인쇄물은 검증하지 않았습니다.
 
