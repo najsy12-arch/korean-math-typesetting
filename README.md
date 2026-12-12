@@ -24,6 +24,8 @@ This is not a full TeX parser and does not cover all macros, delimiter escapes o
 
 ## Try your own text
 
+**[Open the live demo / 설치 없이 데모 열기](https://korean-math-typesetting-demo.vercel.app/)**. It includes both tools and runs in your browser without a login.
+
 The local [browser demo](demo/index.html) has three original examples and shows the source text, attached Korean particles, and candidate breaks side by side. It does not send your text anywhere or display a rendered equation.
 
 ```sh
@@ -39,6 +41,10 @@ Open `http://127.0.0.1:4173/demo/` while the server is running. 브라우저에�
 The [graph demo](demo/print-graphs/index.html), served at `/demo/print-graphs/` by the local server above, uses three original fixtures: a line, a parabola and a circle. It shows equal axis scaling, sparse ticks, grayscale guides and an optional narrow worksheet column. The SVG renderer is independent of the line-breaking API and does not parse arbitrary formulas. The single point label tries eight positions against the visible curve, axes, guides and existing text. If none is clear, the SVG marks the label `data-placement="review"` and the demo asks for a preview check. This is estimated placement, not a guarantee across printer fonts.
 
 같은 로컬 서버에서 **흑백 시험지 그래프** 예제를 열면 직선·포물선·원을 좁은 칸과 넓은 칸으로 비교할 수 있습니다. 실물 인쇄물은 검증하지 않았습니다.
+
+## Build the static demo
+
+Run `npm run build:demo` after installing dependencies. It collects only the demo pages and compiled browser JavaScript into `site/`. Serve or upload that directory as static files; no backend or credentials are needed. The hosted demo is deployed separately from the MathDoctor app.
 
 ## Verify locally
 

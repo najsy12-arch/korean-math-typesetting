@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="한국어 수식 줄바꿈과 흑백 시험지 그래프를 브라우저에서 바로 시험합니다.">
+<title>수학 시험지 조판 실험실</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172a25;background:#f0f5f2;line-height:1.6}
+body{margin:0}main{max-width:58rem;margin:auto;padding:clamp(1.25rem,5vw,4rem)}
+header{max-width:43rem;margin-bottom:2rem}
+small{font-size:.875rem;font-weight:700;color:#285a49}
+h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1.17;letter-spacing:-.05em;margin:.25em 0}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin:.8rem 0 .3rem}
+p{margin:.5rem 0 1rem} .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+section{background:#fff;border:1px solid #b1c4bb;border-radius:.8rem;padding:1rem 1.25rem;display:flex;flex-direction:column;align-items:flex-start}
+.sample{box-sizing:border-box;width:100%;min-height:6rem;display:grid;place-items:center;background:#f0f5f2;color:#17392e;text-align:center;border-radius:.45rem;padding:.5rem}
+.sample span{font-family:system-ui,sans-serif;font-size:clamp(1rem,3vw,1.4rem);font-weight:650}
+.sample svg{width:8.5rem;height:5.25rem} section p{flex:1}
+a{color:#154c3b;text-underline-offset:.2em}a.action{color:#fff;background:#215645;border-radius:.4rem;padding:.55rem .85rem;font-weight:650;text-decoration:none}
+a.action:hover{background:#173e32}a:focus-visible{outline:3px solid #216b54;outline-offset:3px}footer{margin-top:1.5rem}
+</style>
+</head>
+<body><main>
+<header>
+<small>Korean Math Typesetting Kit</small>
+<h1>수학 시험지 조판 실험실</h1>
+<p>수식과 조사를 어디서 묶을지, 그래프가 좁은 시험지 칸에서 어떻게 보일지 확인해 보세요. 설치나 로그인 없이 열립니다.</p>
+</header>
+<div class="grid">
+<section aria-labelledby="line-breaks">
+<div class="sample" aria-hidden="true"><span>함수 <strong>f(x) = x²의</strong> 그래프</span></div>
+<h2 id="line-breaks">한국어 수식 줄바꿈</h2>
+<p>내 문장을 넣고 식과 조사가 어떻게 묶이는지, 어디서 나눌 수 있는지 확인하세요.</p>
+<a class="action" href="./demo/">줄바꿈 실험하기</a>
+</section>
+<section aria-labelledby="graphs">
+<div class="sample" aria-hidden="true"><svg viewBox="0 0 136 84" fill="none" stroke="currentColor"><path d="M9 66H125m-7-4 7 4-7 4M65 78V8m-4 7 4-7 4 7"/><path d="M30 14Q65 114 100 14" stroke-width="2"/><path d="M65 39H89V66" stroke-dasharray="3 3" opacity=".65"/><circle cx="89" cy="39" r="2.6" fill="currentColor"/></svg></div>
+<h2 id="graphs">흑백 시험지 그래프</h2>
+<p>직선·포물선·원을 좁은 칸과 넓은 칸에서 비교하고 A4 인쇄 미리보기를 열어보세요.</p>
+<a class="action" href="./demo/print-graphs/">그래프 예제 보기</a>
+</section>
+</div>
+<footer><a href="https://github.com/najsy12-arch/korean-math-typesetting">GitHub에서 코드 보기</a></footer>
+</main></body>
+</html>
